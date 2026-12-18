@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grand Highlander trim guide</title>
+<meta name="claude:search" content="A plain-language guide to the Toyota Grand Highlander trim levels for 2024, 2025 and 2026, written for used-car shoppers. It explains the three engine choices, what each trim adds over the one below, a feature checklist by trim, and what changed each model year. Big text, phone-friendly cards and a price staircase graphic, like a dealer brochure made simple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1621);--ink:light-dark(#14202e,#e9eef5);--soft:light-dark(#4a5868,#a9b6c6);--line:light-dark(#dfe5ec,#263445);--panel:light-dark(#eef3f9,#16212f);--deep:#1b3354;--sky:#cfe0f5;--ruby:#d2263d;--ruby2:light-dark(#b01d31,#ff6b7d);--yes:light-dark(#0e6b45,#5fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:24px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--soft)}
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .lead{color:var(--sky)}
+.site{display:flex;gap:8px;margin-bottom:26px}
+.site a{color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;background:rgba(255,255,255,.12)}
+.site a[aria-current]{background:#fff;color:var(--deep)}
+.site a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{padding-top:14px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:end}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.stairs{display:flex;align-items:flex-end;gap:8px}
+.step{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.step b{display:block;font-size:clamp(13px,2.4vw,19px);font-weight:800;margin-bottom:2px;line-height:1.15}
+.block{flex:none}
+.step small{display:block;font-size:14px;color:var(--sky);margin-bottom:8px}
+.block{background:#fff;color:var(--deep);border-radius:8px 8px 0 0;padding:10px 8px;font-size:13px;font-weight:600}
+.step:last-child .block{background:var(--ruby);color:#fff}
+.hero .note{font-size:14px;color:var(--sky);margin-top:10px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.nav a{background:rgba(255,255,255,.12);color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nav a:focus-visible,.nav a:hover{background:rgba(255,255,255,.24);outline:2px solid #fff}
+/* engines */
+.eng{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--panel);border-radius:14px;padding:22px}
+.eng .card h3{margin-bottom:4px}
+.tag{font-size:15px;color:var(--soft);margin-bottom:14px}
+.meter{margin:10px 0 4px;font-size:15px}
+.meter div{background:var(--line);border-radius:6px;height:14px;margin-top:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--deep)}
+:root .meter i{background:light-dark(var(--deep),#7fa8dc)}
+.card.max .meter i{background:var(--ruby)}
+.facts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.facts li{padding-top:6px;border-top:1px solid var(--line)}
+.who{margin-top:12px;font-weight:600}
+/* trims */
+.trims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:20px}
+.trim{border:2px solid var(--line);border-radius:14px;padding:22px;background:var(--bg)}
+.trim.pick{border-color:var(--ruby2)}
+.trim .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.price{font-size:26px;font-weight:800}
+.price small{display:block;font-size:13px;font-weight:400;color:var(--soft);text-align:right}
+.badge{display:inline-block;background:var(--ruby);color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:3px 9px;margin:8px 0 2px}
+.meta{font-size:15px;color:var(--soft);margin:8px 0 10px}
+.trim ul{margin:0;padding-left:20px}
+.trim li{margin-bottom:4px}
+.adds{font-weight:700;margin:6px 0 4px}
+/* table */
+.scroll{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:16px}
+th,td{padding:11px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+thead th{background:var(--deep);color:#fff;font-weight:800;position:sticky;top:0}
+tbody tr:nth-child(even){background:var(--panel)}
+.y{color:var(--yes);font-weight:800}
+.n{color:var(--soft)}
+.o{color:var(--ruby2);font-weight:600}
+.hint{font-size:15px;color:var(--soft);margin-top:10px}
+/* years */
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;margin-top:22px}
+.yr{border-top:6px solid var(--deep);padding:16px 20px 16px 0}
+:root .yr{border-top-color:light-dark(var(--deep),#7fa8dc)}
+.yr:last-child{border-top-color:var(--ruby)}
+.yr .big{font-size:44px;font-weight:800;line-height:1}
+.yr ul{padding-left:20px;margin:10px 0 0}
+.yr li{margin-bottom:6px}
+/* tips */
+.tips{background:var(--deep);color:#fff}
+.tips .lead{color:var(--sky)}
+.tiplist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:20px}
+.tiplist div{border-top:2px solid rgba(255,255,255,.3);padding-top:14px}
+.tiplist h3{font-size:21px;margin-bottom:8px}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.nav a{transition:background .15s}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <nav class="site wrap" aria-label="Pages"><a href="index.html">Cars for sale</a><a href="trims.html" aria-current="page">Trim guide</a></nav>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Grand Highlander trims, explained</h1>
+      <p class="lead" style="margin-top:14px">Every Grand Highlander is the same big three-row SUV with Toyota's safety system. Going up the ladder adds comfort and gadgets, not space. Two choices matter most: <strong style="color:#fff">which engine</strong> and <strong style="color:#fff">which trim</strong>.</p>
+      <nav class="nav" aria-label="Sections">
+        <a href="#engines">Engines</a><a href="#trims">Trims</a><a href="#compare">Checklist</a><a href="#years">By year</a><a href="#tips">Tips</a>
+      </nav>
+    </div>
+    <div>
+      <div class="stairs" id="stairs" aria-label="Trims from lowest to highest, with 2026 starting price"></div>
+      <p class="note">Starting price when new (2026, before fees). Used ones in our search cost less. Nightshade ($54k) sits between Limited and Platinum.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="engines">
+  <div class="wrap">
+    <h2>First: pick the engine</h2>
+    <p class="lead">There are three. The word in the listing tells you which one: nothing extra means gas, "Hybrid" means hybrid, "Hybrid MAX" means the powerful hybrid.</p>
+    <div class="eng" id="eng"></div>
+  </div>
+</section>
+
+<section class="band" id="trims" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Then: pick the trim</h2>
+    <p class="lead">Each trim includes everything from the one before it, plus the items listed.</p>
+    <div class="trims" id="trimcards"></div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>Feature checklist</h2>
+    <p class="lead">Slide the table sideways on a phone to see every trim.</p>
+    <div class="scroll"><table id="tbl"></table></div>
+    <p class="hint"><span class="y">✓</span> comes with it &nbsp; <span class="o">Option</span> some cars have it, check the listing &nbsp; <span class="n">—</span> not available</p>
+  </div>
+</section>
+
+<section class="band" id="years" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>What changed each year</h2>
+    <p class="lead">Under 30,000 miles means 2024, 2025 or 2026 models. They are nearly identical. The main difference is which trims you can find.</p>
+    <div class="years" id="yrs"></div>
+  </div>
+</section>
+
+<section class="band tips" id="tips">
+  <div class="wrap">
+    <h2>Tips for shopping used</h2>
+    <div class="tiplist">
+      <div><h3>The XLE is the sweet spot</h3><p>It adds heated seats, easy-clean synthetic leather and wireless phone charging over the LE. Most of the cars in our search are XLEs, so there is plenty to choose from.</p></div>
+      <div><h3>Limited for cold winters</h3><p>The Limited adds a heated steering wheel, heated second-row seats and parking sensors. These matter on icy mornings and in tight parking lots.</p></div>
+      <div><h3>Hybrid saves at the pump</h3><p>A regular Hybrid gets about 50% more miles per gallon than gas. It costs a bit more up front and tows less (3,500 lbs vs 5,000).</p></div>
+      <div><h3>"Trim not listed"</h3><p>Some listings, often former rental cars, don't say the trim. Ask the dealer for the window sticker, or check the seats and wheels in the photos against this guide.</p></div>
+      <div><h3>"Option" features vary</h3><p>A sunroof or 360° camera on an XLE or Limited depends on how the first owner ordered it. If it matters to you, confirm with the dealer before driving out.</p></div>
+      <div><h3>Prefer Toyota Certified</h3><p>Certified used Toyotas come inspected and with an extra warranty. Your search list marks which ones are certified.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap src">
+    <p>Prices are Toyota's starting MSRP when new, before destination and dealer fees, rounded. Gas mileage is EPA combined and varies a little by trim and FWD/AWD. Features can differ by year and package, so check the window sticker for any specific car. Compiled December 2026 from <a href="https://pressroom.toyota.com/toyota-grand-highlander-adds-hybrid-nightshade-edition-and-le-grade-for-2025/">Toyota's 2025 announcement</a>, <a href="https://carbuzz.com/toyota-grand-highlander-trims/">CarBuzz's trim guide</a>, <a href="https://www.autoevolution.com/news/2024-toyota-grand-highlander-pricing-announced-arrives-stateside-this-summer-215874.html">2024 launch pricing</a> and <a href="https://www.edmunds.com/toyota/grand-highlander/2026/trims/">Edmunds</a>.</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ladder=[
+  {n:'LE',p:42260},{n:'XLE',p:45030},{n:'Limited',p:49760},{n:'Platinum',p:55445},{n:'MAX Platinum',p:60175}
+];
+const lo=38000,hi=61000;
+document.getElementById('stairs').innerHTML=ladder.map(s=>`<div class="step"><b>${esc(s.n)}</b><small>$${Math.round(s.p/1000)}k</small><div class="block" style="height:${Math.round((s.p-lo)/(hi-lo)*200)}px"></div></div>`).join('');
+
+const engines=[
+  {n:'Gas',cls:'',tag:'2.4-liter turbo 4-cylinder',mpg:24,hp:265,tow:'5,000 lbs',awd:'Front-wheel or all-wheel drive',on:'LE, XLE, Limited, Platinum',who:'Lowest price. Fine if you don\'t drive a lot.'},
+  {n:'Hybrid',cls:'',tag:'2.5-liter hybrid',mpg:36,hp:245,tow:'3,500 lbs',awd:'Mostly all-wheel drive (some XLEs front-wheel)',on:'LE (2025+), XLE, Limited, Nightshade (2025+)',who:'Best gas mileage by far. Our pick for everyday driving.'},
+  {n:'Hybrid MAX',cls:'max',tag:'2.4-liter turbo hybrid',mpg:27,hp:362,tow:'5,000 lbs',awd:'All-wheel drive',on:'Limited and Platinum only',who:'Fast and powerful, the priciest. Not needed unless you want the top model.'}
+];
+document.getElementById('eng').innerHTML=engines.map(e=>`<div class="card ${e.cls}">
+  <h3>${esc(e.n)}</h3><div class="tag">${esc(e.tag)}</div>
+  <div class="meter">About <strong>${e.mpg} MPG</strong> combined<div><i style="width:${e.mpg/40*100}%"></i></div></div>
+  <div class="meter">${e.hp} horsepower<div><i style="width:${e.hp/400*100}%"></i></div></div>
+  <ul class="facts"><li>Tows up to ${esc(e.tow)}</li><li>${esc(e.awd)}</li><li>Comes on: ${esc(e.on)}</li></ul>
+  <p class="who">${esc(e.who)}</p></div>`).join('');
+
+const trims=[
+  {n:'LE',p:'$42,260',yrs:'2025 and 2026 only',eng:'Gas or Hybrid',adds:'The starting point',items:['Cloth seats, 8 passengers','12.3" touchscreen with wireless Apple CarPlay','Three-zone climate control','Power rear liftgate, 18" wheels','Blind-spot warning and Toyota Safety Sense']},
+  {n:'XLE',p:'$45,030',yrs:'2024, 2025, 2026',eng:'Gas or Hybrid',badge:'Most common',pick:1,adds:'Adds over LE',items:['SofTex synthetic leather (easy to wipe clean)','Heated front seats','Captain\'s chairs (7 seats) or bench (8 seats)','Wireless phone charger, second-row window shades','Phone-as-key, auto-dimming mirror','Sunroof available as an option']},
+  {n:'Limited',p:'$49,760',yrs:'2024, 2025, 2026',eng:'Gas, Hybrid or Hybrid MAX',adds:'Adds over XLE',items:['Real leather, power seats with driver memory','Heated and cooled front seats','Heated steering wheel and heated second row','Larger 12.3" digital driver display','JBL premium sound (11 speakers)','Front and rear parking sensors, hands-free liftgate','20" wheels, rain-sensing wipers']},
+  {n:'Nightshade',p:'$54,090',yrs:'2025 and 2026 only',eng:'Hybrid only, all-wheel drive',adds:'A styling version of the Hybrid Limited',items:['Everything the Hybrid Limited has','Black wheels, black trim and badges','Black leather interior','Only in black, white or gray paint']},
+  {n:'Platinum',p:'$55,445',yrs:'2024, 2025, 2026',eng:'Gas or Hybrid MAX, all-wheel drive',adds:'Adds over Limited',items:['Large panoramic glass roof','Head-up display (speed shown on the windshield)','360° overhead camera for parking','Camera rear-view mirror (see past passengers)','Cooled second-row seats','7 seats only (captain\'s chairs)']},
+  {n:'Hybrid MAX',p:'$56,090+',yrs:'2024, 2025, 2026',eng:'Limited or Platinum',adds:'An engine upgrade, not its own trim',items:['Same features as the Limited or Platinum','362 hp, much quicker','Suede-and-leather seats with bronze accents','Listed as "Hybrid MAX Limited" or "Hybrid MAX Platinum"']}
+];
+document.getElementById('trimcards').innerHTML=trims.map(t=>`<article class="trim${t.pick?' pick':''}">
+  <div class="top"><h3>${esc(t.n)}</h3><div class="price">${esc(t.p)}<small>new, 2026</small></div></div>
+  ${t.badge?`<span class="badge">${esc(t.badge)}</span>`:''}
+  <div class="meta">Years: ${esc(t.yrs)}<br>Engine: ${esc(t.eng)}</div>
+  <div class="adds">${esc(t.adds)}</div>
+  <ul>${t.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`).join('');
+
+const cols=['LE','XLE','Limited','Nightshade','Platinum'];
+const Y='✓',N='—',O='Option';
+const rows=[
+  ['Seats',['Cloth','Synthetic leather','Leather','Black leather','Leather']],
+  ['Passengers',['8','7 or 8','7 or 8','7','7']],
+  ['Heated front seats',[N,Y,Y,Y,Y]],
+  ['Cooled front seats',[N,N,Y,Y,Y]],
+  ['Heated steering wheel',[N,N,Y,Y,Y]],
+  ['Heated 2nd-row seats',[N,N,Y,Y,Y]],
+  ['Wireless phone charging',[N,Y,Y,Y,Y]],
+  ['Premium JBL sound',[N,N,Y,Y,Y]],
+  ['Big digital driver display',[N,N,Y,Y,Y]],
+  ['Parking sensors',[N,N,Y,Y,Y]],
+  ['Sunroof',[N,O,O,O,'Panoramic']],
+  ['360° parking camera',[N,N,O,O,Y]],
+  ['Head-up display',[N,N,N,N,Y]],
+  ['Wheels',['18"','18"','20"','20" black','20"']],
+  ['Hybrid available',[ '2025+',Y,Y,'Only hybrid','MAX only']],
+];
+const cell=v=>v===Y?`<td class="y" aria-label="yes">✓</td>`:v===N?`<td class="n" aria-label="no">—</td>`:v===O?`<td class="o">Option</td>`:`<td>${esc(v)}</td>`;
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Feature</th>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td>${r[1].map(cell).join('')}</tr>`).join('')}</tbody>`;
+
+const years=[
+  {y:'2024',items:['First year of the Grand Highlander','Trims: XLE, Limited, Platinum','Hybrid on XLE and Limited; Hybrid MAX on Limited and Platinum','No LE and no Nightshade this year']},
+  {y:'2025',items:['New cheaper LE trim (gas or hybrid)','New Hybrid Nightshade (black styling)','Removable center console between the second-row captain\'s chairs','New colors, including Heavy Metal gray']},
+  {y:'2026',items:['Same lineup and features as 2025','Prices went up about $1,400','Newest, so more factory warranty left']}
+];
+document.getElementById('yrs').innerHTML=years.map(y=>`<div class="yr"><div class="big">${esc(y.y)}</div><ul>${y.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
