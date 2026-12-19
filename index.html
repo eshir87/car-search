@@ -86,6 +86,12 @@ select{font:inherit;font-size:16px;font-weight:600;border:2px solid var(--line);
 .chip.mom{border-style:dashed}
 .ribbon{position:absolute;top:12px;left:12px;z-index:1;background:var(--ruby);color:#fff;font-weight:800;font-size:15px;letter-spacing:.6px;padding:5px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .flag.new{background:var(--ruby);color:#fff}
+.ribbon.drop{background:#0e7a4b}
+.pchg{font-size:15px;font-weight:700;border-radius:8px;padding:6px 10px;margin-top:-4px}
+.pchg span{display:block;font-weight:600;font-size:14px;opacity:.85}
+.pchg.down{background:light-dark(#d4f0e1,#174732);color:light-dark(#0b5a37,#b9f0d2)}
+.pchg.up{background:light-dark(#fde7c8,#4a3310);color:light-dark(#7a4a00,#ffd49a)}
+.newpop .np-new{color:var(--ruby2)}.newpop .np-dn{color:light-dark(#0b6b40,#7fe0ad)}.newpop .np-up{color:light-dark(#8a5300,#ffc777)}
 dialog.newpop{border:0;border-radius:20px;padding:24px;width:min(92vw,440px);background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.35)}
 dialog.newpop::backdrop{background:rgba(11,18,27,.6)}
 .newpop .big{font-size:44px;line-height:1;margin-bottom:10px}
@@ -143,7 +149,7 @@ footer a{color:var(--link)}
     <p><b>Deal rating</b> compares the price to the average market value from CarGurus and Edmunds for that exact car. Great Deal is $2,000 or more below market, Good Deal $500 to $2,000 below, Fair Price within $500, A Bit High $500 to $2,000 above, and Overpriced $2,000 or more above.</p>
     <p><b>Accident reported</b> comes from the vehicle history summary. Ask the dealer for the free Carfax before going to see the car.</p>
     <p><b>Miles away</b> is a straight line, so the drive will be a bit longer. Prices and availability change daily, so always call the dealer first.</p>
-    <p><b>NEW</b> marks cars added in the last week, or since you last opened this page on your phone.</p>
+    <p><b>NEW</b> marks cars added in the last week, or since you last opened this page on your phone. A green <b>price dropped</b> or amber <b>price went up</b> line shows a price change from the last week, with the old price.</p>
     <p>Not sure what XLE, Limited or Platinum means? See the <a href="trims.html">trim guide</a>.</p>
     <p id="built"></p>
   </div>
@@ -167,27 +173,31 @@ const dealRank=c=>c.save!=null?-c.save:(c.deal.startsWith('Great')?-1500:0);
 
 const engines=['All','Gas','Hybrid','Hybrid MAX'];
 const levels=['All','LE','XLE','Limited','Platinum'];
-const defaults={sort:'price',engine:'All',level:'All',cert:false,clean:false,favOnly:false,newOnly:false,mom:false};
+const defaults={sort:'price',engine:'All',level:'All',cert:false,clean:false,favOnly:false,newOnly:false,dropOnly:false,popOnly:false,mom:false};
 const NEW_DAYS=7;
 let built='',sinceSeen='';
 const dayGap=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
 const shortDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 // new = added in the last week, or added since this phone last opened the page
-const isNew=c=>!!c.added&&!!built&&(dayGap(c.added,built)<NEW_DAYS||(!!sinceSeen&&c.added>sinceSeen));
+const recent=d=>!!d&&!!built&&(dayGap(d,built)<NEW_DAYS||(!!sinceSeen&&d>sinceSeen));
+const isNew=c=>recent(c.added);
+// price change still on show: + went up, - dropped, 0 none
+const delta=c=>c.was!=null&&c.price!=null&&recent(c.changed)?c.price-c.was:0;
+let popIds=new Set();
 let state={...defaults};
 let favs=new Set();
 let cars=[];
 
-const load=()=>{try{const s=JSON.parse(localStorage.getItem('gh-view')||'{}');state={...defaults,...s,newOnly:false};favs=new Set(JSON.parse(localStorage.getItem('gh-favs')||'[]'))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem('gh-view')||'{}');state={...defaults,...s,newOnly:false,dropOnly:false,popOnly:false};favs=new Set(JSON.parse(localStorage.getItem('gh-favs')||'[]'))}catch(e){}};
 const save=()=>{try{localStorage.setItem('gh-view',JSON.stringify(state));localStorage.setItem('gh-favs',JSON.stringify([...favs]))}catch(e){}};
 
 const chips=(id,key,opts)=>{$(id).insertAdjacentHTML('beforeend',opts.map(o=>`<button type="button" class="chip" data-k="${key}" data-v="${esc(o)}">${esc(o)}</button>`).join(''))};
 chips('f-engine','engine',engines);
 chips('f-level','level',levels);
-$('f-more').insertAdjacentHTML('beforeend',[['favOnly','☆ Saved only'],['newOnly','✨ Just added'],['cert','Toyota Certified'],['clean','No accident reported'],['mom','🏡 Mom mode: 1 mile or less']].map(([k,t])=>`<button type="button" class="chip${k==='mom'?' mom':''}" data-k="${k}" data-toggle="1">${esc(t)}</button>`).join(''));
+$('f-more').insertAdjacentHTML('beforeend',[['favOnly','☆ Saved only'],['newOnly','✨ Just added'],['dropOnly','▼ Price dropped'],['cert','Toyota Certified'],['clean','No accident reported'],['mom','🏡 Mom mode: 1 mile or less']].map(([k,t])=>`<button type="button" class="chip${k==='mom'?' mom':''}" data-k="${k}" data-toggle="1">${esc(t)}</button>`).join(''));
 
 const visible=()=>{
-  let r=cars.filter(c=>(state.engine==='All'||c.engine===state.engine)&&(state.level==='All'||c.level===state.level)&&(!state.cert||c.certified)&&(!state.clean||c.accident==='No')&&(!state.favOnly||favs.has(c.id))&&(!state.newOnly||isNew(c))&&(!state.mom||c.away<=1));
+  let r=cars.filter(c=>(state.engine==='All'||c.engine===state.engine)&&(state.level==='All'||c.level===state.level)&&(!state.cert||c.certified)&&(!state.clean||c.accident==='No')&&(!state.favOnly||favs.has(c.id))&&(!state.newOnly||isNew(c))&&(!state.dropOnly||delta(c)<0)&&(!state.popOnly||popIds.has(c.id))&&(!state.mom||c.away<=1));
   const by={price:(a,b)=>P(a)-P(b),deal:(a,b)=>dealRank(a)-dealRank(b)||P(a)-P(b),miles:(a,b)=>a.miles-b.miles,away:(a,b)=>a.away-b.away,year:(a,b)=>b.year-a.year||P(a)-P(b),added:(a,b)=>(b.added||'').localeCompare(a.added||'')||P(a)-P(b)}[state.sort]||((a,b)=>P(a)-P(b));
   return r.sort(by);
 };
@@ -203,13 +213,16 @@ const card=c=>{
   const pic=c.photo
     ?`<img src="${esc(c.photo)}" alt="${esc(c.year+' '+c.trim+', '+c.color)}" loading="lazy">`
     :`<div class="nopic"><svg viewBox="0 0 320 140" aria-hidden="true"><ellipse cx="165" cy="124" rx="150" ry="8" fill="rgba(0,0,0,.15)"/><path d="M20 104 L22 72 Q24 60 40 58 L84 54 L112 28 Q118 23 128 23 L252 23 Q264 23 270 31 L294 57 Q302 62 302 74 L302 104 Z" fill="${paint[c.color]||'#999'}" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="M118 31 L100 54 L170 54 L170 31 Z M178 31 L178 54 L242 54 L242 31 Z M250 31 L250 54 L288 57 L266 31 Z" fill="rgba(20,32,46,.55)"/><circle cx="84" cy="104" r="22" fill="#1d2329"/><circle cx="84" cy="104" r="10" fill="#aab3bd"/><circle cx="252" cy="104" r="22" fill="#1d2329"/><circle cx="252" cy="104" r="10" fill="#aab3bd"/></svg><span>No photo here. Tap "See photos &amp; details" below.</span></div>`;
-  const pix=(isNew(c)?'<span class="ribbon">NEW</span>':'')+pic;
+  const d=delta(c);
+  const pix=(isNew(c)?'<span class="ribbon">NEW</span>':d<0?'<span class="ribbon drop">PRICE DROP</span>':'')+pic;
+  const pchg=d?`<div class="pchg ${d<0?'down':'up'}">${d<0?'▼ Price dropped':'▲ Price went up'} ${esc(money(Math.abs(d)))}<span>Was ${esc(money(c.was))} until ${esc(shortDate(c.changed))}</span></div>`:'';
   return `<article class="car${fav?' starred':''}">
   ${c.url&&c.photo?`<a class="pic" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="See photos of this car">${pix}</a>`:`<div class="pic">${pix}</div>`}
   <div class="head"><span class="sw" style="background:${paint[c.color]||'#999'}" title="${esc(c.color)}"></span>
     <div class="ttl"><h2>${esc(c.year)} ${esc(trimName)}</h2><small>${esc(c.color)}</small></div>
     <button type="button" class="fav" data-fav="${esc(c.id)}" aria-pressed="${fav}" aria-label="Save this car">${fav?'★':'☆'}</button></div>
   <div class="money"><span class="price">${money(c.price)}</span><span class="deal ${dealCls[c.deal]||'d-fair'}">${esc(c.deal.replace(' (Autotrader)',''))}</span></div>
+  ${pchg}
   ${saveLine?`<div class="save">${esc(saveLine)}</div>`:c.deal.includes('Autotrader')?'<div class="save">Rated by Autotrader, no market value estimate</div>':''}
   <div class="stats"><div><b>${num(c.miles)}</b>miles on it</div><div><b>${num(c.away)}</b>miles away</div><div><b>${esc(c.drive||'—')}</b>${c.drive==='AWD'?'all-wheel':c.drive==='FWD'?'front-wheel':'drive'}</div></div>
   <div class="flags">${flags}</div>
@@ -226,7 +239,7 @@ const render=()=>{
   $('sort').value=state.sort;
   const v=visible();
   $('count').textContent=`Showing ${v.length} of ${cars.length} cars`;
-  $('list').innerHTML=v.length?v.map(card).join(''):state.newOnly&&!state.mom?`<div class="empty"><div class="big" aria-hidden="true">🔎</div><p><b>No new cars this week.</b></p><p>We check every day, so look again soon.</p><button class="reset" type="button" data-reset="1">Show all cars</button></div>`:state.mom?`<div class="empty"><div class="big" aria-hidden="true">🏡</div><p><b>No Grand Highlanders within a mile of St. Johns yet.</b></p><p>We'll keep checking every day. Until one parks itself in the driveway, the others are a short drive away.</p><button class="reset" type="button" data-reset="1">Show all cars</button></div>`:`<div class="empty"><p><b>No cars match these choices.</b></p><button class="reset" type="button" data-reset="1">Clear filters</button></div>`;
+  $('list').innerHTML=v.length?v.map(card).join(''):state.dropOnly&&!state.newOnly&&!state.mom?`<div class="empty"><div class="big" aria-hidden="true">🔎</div><p><b>No price drops this week.</b></p><p>We check every day, so look again soon.</p><button class="reset" type="button" data-reset="1">Show all cars</button></div>`:state.newOnly&&!state.mom?`<div class="empty"><div class="big" aria-hidden="true">🔎</div><p><b>No new cars this week.</b></p><p>We check every day, so look again soon.</p><button class="reset" type="button" data-reset="1">Show all cars</button></div>`:state.mom?`<div class="empty"><div class="big" aria-hidden="true">🏡</div><p><b>No Grand Highlanders within a mile of St. Johns yet.</b></p><p>We'll keep checking every day. Until one parks itself in the driveway, the others are a short drive away.</p><button class="reset" type="button" data-reset="1">Show all cars</button></div>`:`<div class="empty"><p><b>No cars match these choices.</b></p><button class="reset" type="button" data-reset="1">Clear filters</button></div>`;
 };
 
 const popup=()=>{
@@ -234,14 +247,24 @@ const popup=()=>{
   try{localStorage.setItem('gh-seen',built)}catch(e){}
   if(!seen||seen>=built)return;  // first visit on this phone, or nothing newer since last time
   const fresh=cars.filter(c=>c.added&&c.added>seen).sort((a,b)=>P(a)-P(b));
-  if(!fresh.length)return;
+  const moved=cars.filter(c=>!(c.added&&c.added>seen)&&c.changed&&c.changed>seen&&c.was!=null&&c.price!=null);
+  const drops=moved.filter(c=>c.price<c.was).sort((a,b)=>(a.price-a.was)-(b.price-b.was));
+  const ups=moved.filter(c=>c.price>c.was).sort((a,b)=>(b.price-b.was)-(a.price-a.was));
+  if(!fresh.length&&!drops.length&&!ups.length)return;
   sinceSeen=seen;
   const dlg=$('newpop');if(typeof dlg.showModal!=='function'){render();return}
-  const n=fresh.length;
-  $('np-h').textContent=`${n} new car${n>1?'s':''} since you last looked`;
-  $('np-sub').textContent=`Added after ${new Date(seen+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}:`;
-  $('np-list').innerHTML=fresh.slice(0,5).map(c=>`<li><b>${esc(c.year)} ${esc(c.trim)}</b><br><span>${esc(money(c.price))}, ${esc(num(c.away))} miles away</span></li>`).join('')+(n>5?`<li><span>and ${n-5} more</span></li>`:'');
-  $('np-show').onclick=()=>{state={...defaults,sort:state.sort,newOnly:true};save();render();dlg.close();$('count').scrollIntoView({behavior:'smooth',block:'start'})};
+  const plural=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+  const parts=[fresh.length?plural(fresh.length,'new car'):'',drops.length?plural(drops.length,'price drop'):'',ups.length?plural(ups.length,'price increase'):''].filter(Boolean);
+  $('np-h').textContent=parts.length===1&&fresh.length?`${parts[0]} since you last looked`:'Since you last looked';
+  $('np-sub').textContent=(parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]).replace(/^./,s=>s.toUpperCase())+` since ${new Date(seen+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}:`;
+  const name=c=>`${esc(c.year)} ${esc(c.trim)}`;
+  const items=[...fresh.map(c=>`<li><b class="np-new">NEW</b> <b>${name(c)}</b><br><span>${esc(money(c.price))}, ${esc(num(c.away))} miles away</span></li>`),
+    ...drops.map(c=>`<li><b class="np-dn">▼ ${esc(money(c.was-c.price))} drop</b> <b>${name(c)}</b><br><span>Now ${esc(money(c.price))}, was ${esc(money(c.was))}</span></li>`),
+    ...ups.map(c=>`<li><b class="np-up">▲ ${esc(money(c.price-c.was))} increase</b> <b>${name(c)}</b><br><span>Now ${esc(money(c.price))}, was ${esc(money(c.was))}</span></li>`)];
+  $('np-list').innerHTML=items.slice(0,6).join('')+(items.length>6?`<li><span>and ${items.length-6} more</span></li>`:'');
+  popIds=new Set([...fresh,...drops,...ups].map(c=>c.id));
+  $('np-show').textContent=items.length>1?'Show me these cars':'Show me this car';
+  $('np-show').onclick=()=>{state={...defaults,sort:state.sort,popOnly:true};render();dlg.close();$('count').scrollIntoView({behavior:'smooth',block:'start'})};
   $('np-close').onclick=()=>dlg.close();
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
   render();dlg.showModal();
@@ -252,7 +275,7 @@ const start=data=>{
   built=data.meta.built;
   const prices=cars.map(c=>c.price).filter(p=>p!=null);
   const great=cars.filter(c=>c.deal==='Great Deal'||c.deal==='Good Deal').length;
-  $('figs').innerHTML=`<div><b>${cars.length}</b>cars found</div><div><b>$${Math.round(Math.min(...prices)/1000)}k–$${Math.round(Math.max(...prices)/1000)}k</b>price range</div><div><b>${great}</b>good or great deals</div><div><b>${cars.filter(c=>c.added&&dayGap(c.added,built)<NEW_DAYS).length}</b>new this week</div>`;
+  $('figs').innerHTML=`<div><b>${cars.length}</b>cars found</div><div><b>$${Math.round(Math.min(...prices)/1000)}k–$${Math.round(Math.max(...prices)/1000)}k</b>price range</div><div><b>${great}</b>good or great deals</div><div><b>${cars.filter(c=>c.added&&dayGap(c.added,built)<NEW_DAYS).length}</b>new this week</div>${(n=>n?`<div><b>${n}</b>price drop${n>1?'s':''} this week</div>`:'')(cars.filter(delta).filter(c=>delta(c)<0).length)}`;
   const d=new Date(data.meta.built+'T12:00:00');
   $('built').textContent=`List searched ${d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} on CarGurus, Autotrader, Edmunds and CarMax.`;
   render();
@@ -267,7 +290,7 @@ document.addEventListener('click',e=>{
 });
 $('sort').addEventListener('change',e=>{state.sort=e.target.value;save();render()});
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',visible().map(c=>({Year:String(c.year),Trim:c.trim,Price:money(c.price),'Deal rating':c.deal,Miles:num(c.miles),Color:c.color,'Miles away':String(c.away),Dealer:c.dealer,Phone:c.phone,Location:c.where,'Toyota Certified':c.certified?'Yes':'No','Accident reported':c.accident,Listing:c.url,Note:c.note||'',Added:c.added||'',Saved:favs.has(c.id)?'Yes':''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',visible().map(c=>({Year:String(c.year),Trim:c.trim,Price:money(c.price),'Deal rating':c.deal,Miles:num(c.miles),Color:c.color,'Miles away':String(c.away),Dealer:c.dealer,Phone:c.phone,Location:c.where,'Toyota Certified':c.certified?'Yes':'No','Accident reported':c.accident,Listing:c.url,Note:c.note||'',Added:c.added||'','Price before':c.was!=null&&delta(c)?money(c.was):'',Saved:favs.has(c.id)?'Yes':''}))));
 
 load();
 render();
