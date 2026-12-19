@@ -83,6 +83,8 @@ select{font:inherit;font-size:16px;font-weight:600;border:2px solid var(--line);
 .more{font-size:15px;color:var(--soft)}
 .more a{color:var(--link)}
 .empty{grid-column:1/-1;background:var(--card);border-radius:16px;padding:28px;text-align:center}
+.chip.mom{border-style:dashed}
+.empty .big{font-size:44px;line-height:1;margin-bottom:8px}
 footer{background:var(--card);border-top:1px solid var(--line);padding-top:28px;padding-bottom:40px;font-size:15px;color:var(--soft)}
 footer h3{font-size:20px;color:var(--ink);margin-bottom:10px}
 footer p{max-width:72ch}
@@ -95,7 +97,7 @@ footer a{color:var(--link)}
   <div class="wrap">
     <nav class="site" aria-label="Pages"><a href="index.html" aria-current="page">Cars for sale</a><a href="trims.html">Trim guide</a></nav>
     <h1>Grand Highlanders for sale</h1>
-    <p class="sub">Used, under 30,000 miles, within 150 miles of St. Johns. Tap a car to see its photos on the dealer's site. Tap ☆ to save ones you like.</p>
+    <p class="sub">Used, all-wheel drive, under 30,000 miles, within 150 miles of St. Johns. Tap a car to see its photos on the dealer's site. Tap ☆ to save ones you like.</p>
     <div class="figs" id="figs"><div><b>…</b>Loading the list</div></div>
   </div>
 </header>
@@ -151,7 +153,7 @@ const dealRank=c=>c.save!=null?-c.save:(c.deal.startsWith('Great')?-1500:0);
 
 const engines=['All','Gas','Hybrid','Hybrid MAX'];
 const levels=['All','LE','XLE','Limited','Platinum'];
-const defaults={sort:'price',engine:'All',level:'All',cert:false,clean:false,favOnly:false};
+const defaults={sort:'price',engine:'All',level:'All',cert:false,clean:false,favOnly:false,mom:false};
 let state={...defaults};
 let favs=new Set();
 let cars=[];
@@ -162,10 +164,10 @@ const save=()=>{try{localStorage.setItem('gh-view',JSON.stringify(state));localS
 const chips=(id,key,opts)=>{$(id).insertAdjacentHTML('beforeend',opts.map(o=>`<button type="button" class="chip" data-k="${key}" data-v="${esc(o)}">${esc(o)}</button>`).join(''))};
 chips('f-engine','engine',engines);
 chips('f-level','level',levels);
-$('f-more').insertAdjacentHTML('beforeend',[['favOnly','☆ Saved only'],['cert','Toyota Certified'],['clean','No accident reported']].map(([k,t])=>`<button type="button" class="chip" data-k="${k}" data-toggle="1">${esc(t)}</button>`).join(''));
+$('f-more').insertAdjacentHTML('beforeend',[['favOnly','☆ Saved only'],['cert','Toyota Certified'],['clean','No accident reported'],['mom','🏡 Mom mode: 1 mile or less']].map(([k,t])=>`<button type="button" class="chip${k==='mom'?' mom':''}" data-k="${k}" data-toggle="1">${esc(t)}</button>`).join(''));
 
 const visible=()=>{
-  let r=cars.filter(c=>(state.engine==='All'||c.engine===state.engine)&&(state.level==='All'||c.level===state.level)&&(!state.cert||c.certified)&&(!state.clean||c.accident==='No')&&(!state.favOnly||favs.has(c.id)));
+  let r=cars.filter(c=>(state.engine==='All'||c.engine===state.engine)&&(state.level==='All'||c.level===state.level)&&(!state.cert||c.certified)&&(!state.clean||c.accident==='No')&&(!state.favOnly||favs.has(c.id))&&(!state.mom||c.away<=1));
   const by={price:(a,b)=>P(a)-P(b),deal:(a,b)=>dealRank(a)-dealRank(b)||P(a)-P(b),miles:(a,b)=>a.miles-b.miles,away:(a,b)=>a.away-b.away,year:(a,b)=>b.year-a.year||P(a)-P(b)}[state.sort];
   return r.sort(by);
 };
@@ -203,7 +205,7 @@ const render=()=>{
   $('sort').value=state.sort;
   const v=visible();
   $('count').textContent=`Showing ${v.length} of ${cars.length} cars`;
-  $('list').innerHTML=v.length?v.map(card).join(''):`<div class="empty"><p><b>No cars match these choices.</b></p><button class="reset" type="button" data-reset="1">Clear filters</button></div>`;
+  $('list').innerHTML=v.length?v.map(card).join(''):state.mom?`<div class="empty"><div class="big" aria-hidden="true">🏡</div><p><b>No Grand Highlanders within a mile of St. Johns yet.</b></p><p>We'll keep checking every day. Until one parks itself in the driveway, the others are a short drive away.</p><button class="reset" type="button" data-reset="1">Show all cars</button></div>`:`<div class="empty"><p><b>No cars match these choices.</b></p><button class="reset" type="button" data-reset="1">Clear filters</button></div>`;
 };
 
 const start=data=>{
